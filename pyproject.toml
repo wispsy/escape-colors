@@ -14,8 +14,8 @@ syntax = ["astree"]
 markdown = ["astree>=0.1.0,<0.2", "parse-md>=0.1.0,<0.2"]
 
 [project.urls]
-Repository = "https://github.com/wispsy/escape_colors"
-Issues = "https://github.com/wispsy/escape_colors/issues"
+Repository = "https://github.com/wispsy/escape-colors"
+Issues = "https://github.com/wispsy/escape-colors/issues"
 
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]
