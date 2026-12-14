@@ -1,0 +1,76 @@
+{
+  "editables": [
+    {
+      "name": "escape-colors",
+      "path": ".",
+      "sha256": "9e30042acb8e81972840317eda90b31391f0e63943a241c3108fbcfce062327b"
+    }
+  ],
+  "index": "https://pypi.org/simple/",
+  "project": {
+    "dependencies": [
+      "peaches==0.7.0",
+      "astree==0.1.0",
+      "parse-md==0.1.0"
+    ],
+    "groups": [
+      "markdown-ci"
+    ],
+    "requires-python": ">=3.14"
+  },
+  "target": {
+    "markers": [],
+    "python": [
+      [
+        ">=3.11",
+        true
+      ],
+      [
+        ">=3.12",
+        true
+      ],
+      [
+        ">=3.14",
+        true
+      ]
+    ],
+    "target": {
+      "architecture": "arm64",
+      "debug": false,
+      "free_threaded": false,
+      "implementation": "cpython",
+      "platform": "windows",
+      "platform_build": null,
+      "platform_release": null,
+      "platform_version": null,
+      "python": "3.14"
+    }
+  },
+  "version": 3,
+  "wheels": [
+    {
+      "filename": "astree-0.1.0-py3-none-any.whl",
+      "metadata_sha256": "56482ff8979bff6cf7f503b37c3cee22bb74ecc2e6a9bea3896ce264d4f40c51",
+      "sha256": "0b6cc157d6407945a99f89cf761915b09d91e073126b97b4e300ddf4815fada2",
+      "url": "https://files.pythonhosted.org/packages/e3/03/237d6981288c60dbbac2e699c97f44bf118ad8fa021baee85cf07f2827ae/astree-0.1.0-py3-none-any.whl"
+    },
+    {
+      "filename": "parse_md-0.1.0-py3-none-any.whl",
+      "metadata_sha256": "5b5c3edd450e028d444c5e605bf01a48ff2bf55e3763c55d8d37e10398369884",
+      "sha256": "bd4d70d2d11120e8ac819e91cc789689d3644e3b7da5f26d9be30f2a20125321",
+      "url": "https://files.pythonhosted.org/packages/5a/b7/e8de6563dea1200d8aa17486f38fd438bf8ac99e92156b85ad08899165a9/parse_md-0.1.0-py3-none-any.whl"
+    },
+    {
+      "filename": "parse_py3-0.1.0-py3-none-any.whl",
+      "metadata_sha256": "530c7155ff947cdc1ac73dcaf5bbd84ad2905e68f56f9df795193ff9c6f83998",
+      "sha256": "d5946ff37190b7cafbd4c38afeb86b16d2aaee122a4423c6a4fa4b1c9866bcd3",
+      "url": "https://files.pythonhosted.org/packages/62/67/848010fecd908c0db65acdd42d84257acf23c9dfd5ba75d425fec24cb9b5/parse_py3-0.1.0-py3-none-any.whl"
+    },
+    {
+      "filename": "peaches-0.7.0-py3-none-any.whl",
+      "metadata_sha256": "242d41078a1b145dd7a3882b00545ffd21f8c68c7717201753f72fe2f076efd9",
+      "sha256": "076525a15a7f302ae7b0e9bb511b57db07ea5260e933fe46f4794377b88e06f5",
+      "url": "https://files.pythonhosted.org/packages/8e/55/bbb58e15895249b42f6adb9c3c2893a54b81652d68372d1b3c09874254f8/peaches-0.7.0-py3-none-any.whl"
+    }
+  ]
+}

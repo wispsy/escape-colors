@@ -4,7 +4,6 @@ import builtins
 import io
 import keyword
 import tokenize
-from typing import Iterator
 
 from ..tokens import Token, TokenType
 
