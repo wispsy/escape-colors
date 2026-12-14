@@ -1,7 +1,32 @@
-# Escape Colors
+<table>
+  <tr>
+    <td valign="middle">
+      <img src="docs/assets/escape-colors-avatar.png" width="75" alt="escape-colors mark" />
+    </td>
+    <td valign="middle">
+      <h1>escape-colors</h1>
+      <a href="docs/native-toolchain.md"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
+      <a href="https://pypi.org/project/escape-colors/"><img src="https://img.shields.io/pypi/v/escape-colors" alt="PyPI version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.14%2B-blue" alt="Python 3.14+" /></a>
+    </td>
+  </tr>
+</table>
 
 Readable ANSI colors and nested text styles for Python 3.14+, with no runtime
 dependencies.
+
+## Quickstart
+
+```sh
+python -m pip install escape-colors
+```
+
+Or in a compatible [evok](https://github.com/wispsy/evok) project:
+
+```sh
+ev add escape-colors
+ev install
+```
 
 ```python
 from escape_colors import ansi_print, blue, escape, escape_ansi, init_windows
@@ -18,35 +43,6 @@ print(f"{blue}hello world{escape}")
 `escape_ansi` returns a string containing real ANSI SGR codes. `ansi_print` renders
 markup and chooses whether to use color for the destination stream. Redirected
 output is plain by default; use `color=True` to force ANSI sequences.
-
-## Install and develop
-
-Install from PyPI with Python 3.14 or later:
-
-```sh
-python -m pip install escape-colors
-```
-
-From this checkout:
-
-```sh
-uv sync --locked
-uv run python examples/basic.py
-python tools/review_source.py
-uv run python -m unittest discover -s tests -v
-uv build
-uv run python tools/verify_distribution.py
-```
-
-Install a built wheel into another Python environment with
-`uv pip install /path/to/escape_colors-0.3.0-py3-none-any.whl`.
-
-## Releases
-
-Publish a GitHub release with a tag matching the package version, such as
-`v0.3.0`. `.github/workflows/release.yaml` tests and verifies the distributions
-before publishing to PyPI through the `pypi` environment using Trusted Publishing.
-The workflow can also be run manually against an existing release tag.
 
 ## Colors and styles
 
@@ -275,6 +271,8 @@ python -m pip install "escape-colors[syntax]"
 Basic color and ANSI operations remain completely dependency-free; `astree` is imported lazily only when requested.
 
 ## Verification and references
+
+See [verification and releases](docs/native-toolchain.md) for local and hosted checks.
 
 `python tools/review_source.py` performs a static review using only Python's
 standard library. It checks first-party Python files for syntax errors and

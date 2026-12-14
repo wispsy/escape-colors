@@ -1,6 +1,10 @@
 """Verify the wheel and source archive in isolated, clean installations."""
 
 import argparse
+from email.parser import BytesParser
+import hashlib
+import json
+import zipfile
 from pathlib import Path
 import shutil
 import subprocess
@@ -21,9 +25,9 @@ def run(*args: str, cwd: Path) -> None:
 def verify_wheel(wheel: Path, work: Path) -> None:
     work.mkdir()
     environment = work / "environment"
-    run(sys.executable, "-m", "venv", "--without-pip", str(environment), cwd=work)
+    run(sys.executable, "-m", "venv", str(environment), cwd=work)
     python = environment / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
-    run("uv", "pip", "install", "--python", str(python), "--no-index", "--no-deps", str(wheel), cwd=work)
+    run(str(python), "-m", "pip", "--isolated", "install", "--no-index", "--no-deps", str(wheel), cwd=work)
     shutil.copytree(ROOT / "tests", work / "tests", ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copytree(ROOT / "tools", work / "tools", ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copy2(ROOT / "README.md", work / "README.md")
@@ -46,11 +50,10 @@ assert not {'astree', 'parse_md'}.intersection(sys.modules)
     subprocess.run([str(python), "-I", "-X", "utf8", str(ROOT / "examples/syntax_highlighting.py")], cwd=work,
                    check=True, capture_output=True, encoding="utf-8")
     # Provision optional registry versions selected by the development lock.
-    requirements = work / "markdown-requirements.txt"
-    run("uv", "export", "--frozen", "--extra", "markdown", "--no-dev", "--no-emit-project",
-        "--no-hashes", "--output-file", str(requirements), cwd=ROOT)
-    run("uv", "pip", "install", "--python", str(python), "-r", str(requirements), cwd=work)
-    run("uv", "pip", "check", "--python", str(python), cwd=work)
+    run(str(python), "-m", "pip", "--isolated", "install", "--index-url", "https://pypi.org/simple/",
+        "--only-binary=:all:", "--require-hashes", "-r", str(ROOT / ".ci/markdown.txt"), cwd=work)
+    run(str(python), "-m", "pip", "check", cwd=work)
+    run(str(python), "-I", "-c", "import astree, parse_md", cwd=work)
     run(str(python), "-I", "-W", "error::ResourceWarning", "-m", "unittest", "discover", "-s", str(work / "tests"), "-q", cwd=work)
     subprocess.run([str(python), "-I", "-X", "utf8", str(ROOT / "examples/markdown_rendering.py")], cwd=work,
                    check=True, capture_output=True, encoding="utf-8")
@@ -60,14 +63,28 @@ assert not {'astree', 'parse_md'}.intersection(sys.modules)
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dist", type=Path, default=ROOT / "dist")
+    parser.add_argument("--ev", required=True, type=Path)
+    parser.add_argument("--tag")
+    parser.add_argument("--receipt", type=Path)
     args = parser.parse_args()
+    if args.tag and args.tag != f"v{VERSION}":
+        parser.error("Tag not matched to version")
+    if args.dist.exists() and any(args.dist.iterdir()):
+        parser.error("Output directory must be empty")
+    run(str(args.ev), "build", "--backend", "declared", "--dist", str(args.dist), ".", cwd=ROOT)
     dist = args.dist.resolve()
     wheels = list(dist.glob("escape_colors-*.whl"))
     archives = list(dist.glob("escape_colors-*.tar.gz"))
     if len(wheels) != 1 or len(archives) != 1:
-        parser.error("expected one wheel and one source archive; run uv build first")
+        parser.error("expected one wheel and one source archive")
     with tempfile.TemporaryDirectory(prefix="escape-colors-check-") as temporary:
         work = Path(temporary)
+        with zipfile.ZipFile(wheels[0]) as wheel:
+            metadata_name = next(n for n in wheel.namelist() if n.endswith(".dist-info/METADATA"))
+            metadata = BytesParser().parsebytes(wheel.read(metadata_name))
+            assert metadata["Name"] == "escape-colors" and metadata["Version"] == VERSION
+            assert metadata["Requires-Python"] == ">=3.14" and metadata["Keywords"]
+            assert metadata.get_payload(decode=True).decode("utf-8").strip() == (ROOT / "README-pypi.md").read_text().strip()
         verify_wheel(wheels[0], work / "wheel")
         with tarfile.open(archives[0]) as archive:
             archive.extractall(work / "source", filter="data")
@@ -75,11 +92,18 @@ def main() -> None:
         if len(sources) != 1 or not (sources[0] / "pyproject.toml").is_file():
             raise ValueError("source archive does not contain one complete project")
         rebuilt = work / "rebuilt"
-        run("uv", "build", "--wheel", "--out-dir", str(rebuilt), str(sources[0]), cwd=work)
+        run(str(args.ev), "build", "--backend", "declared", "--dist", str(rebuilt), str(sources[0]), cwd=work)
         rebuilt_wheels = list(rebuilt.glob("*.whl"))
         if len(rebuilt_wheels) != 1:
             raise ValueError("source build did not produce one wheel")
+        assert rebuilt_wheels[0].read_bytes() == wheels[0].read_bytes(), "Rebuilt wheel differs"
         verify_wheel(rebuilt_wheels[0], work / "source-wheel")
+    if args.receipt:
+        source_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, cwd=ROOT).strip()
+        args.receipt.write_text(json.dumps({
+            "commit": source_sha, "version": VERSION,
+            "sha256": {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in wheels + archives},
+        }, indent=2) + "\n", encoding="utf-8")
     print("Verified wheel and source archive in clean installations.")
 
 
