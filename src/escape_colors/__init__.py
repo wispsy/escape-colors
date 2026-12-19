@@ -15,7 +15,7 @@ from ._parser import render as _render
 from ._terminal import color_enabled as _color_enabled
 from ._terminal import init_windows
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 ESCAPE_COLOR_FORMAT = _os.environ.get("ESCAPE_COLOR_FORMAT", "unicode")
 reset = escape

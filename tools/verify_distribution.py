@@ -84,7 +84,7 @@ def main() -> None:
             metadata = BytesParser().parsebytes(wheel.read(metadata_name))
             assert metadata["Name"] == "escape-colors" and metadata["Version"] == VERSION
             assert metadata["Requires-Python"] == ">=3.14" and metadata["Keywords"]
-            assert metadata.get_payload(decode=True).decode("utf-8").strip() == (ROOT / "README-pypi.md").read_text().strip()
+            assert metadata.get_payload(decode=True).decode("utf-8").strip() == (ROOT / "README.md").read_text().strip()
         verify_wheel(wheels[0], work / "wheel")
         with tarfile.open(archives[0]) as archive:
             archive.extractall(work / "source", filter="data")
