@@ -1,13 +1,13 @@
 <table>
   <tr>
     <td valign="middle">
-      <img src="docs/assets/escape-colors-avatar.png" width="75" alt="escape-colors mark" />
+      <img src="https://raw.githubusercontent.com/wispsy/escape-colors/main/docs/assets/escape-colors-avatar.png" width="75" alt="escape-colors mark" />
     </td>
     <td valign="middle">
       <h1>escape-colors</h1>
-      <a href="docs/native-toolchain.md"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
-      <a href="https://pypi.org/project/escape-colors/"><img src="https://img.shields.io/pypi/v/escape-colors" alt="PyPI version" /></a>
-      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.14%2B-blue" alt="Python 3.14+" /></a>
+      <a href="https://github.com/wispsy/escape-colors/actions/workflows/checks.yaml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
+      <a href="https://pypi.org/project/escape-colors/"><img src="https://img.shields.io/pypi/v/escape-colors" alt="pypi | version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.14%2B-blue" alt="python | 3.14+" /></a>
     </td>
   </tr>
 </table>
@@ -21,7 +21,7 @@ dependencies.
 python -m pip install escape-colors
 ```
 
-Or in a compatible [evok](https://github.com/wispsy/evok) project:
+Or in a compatible [Evok](https://github.com/wispsy/evok) project:
 
 ```sh
 ev add escape-colors
@@ -272,7 +272,7 @@ Basic color and ANSI operations remain completely dependency-free; `astree` is i
 
 ## Verification and references
 
-See [verification and releases](docs/native-toolchain.md) for local and hosted checks.
+See [verification and releases](https://github.com/wispsy/escape-colors/blob/main/docs/native-toolchain.md) for local and hosted checks.
 
 `python tools/review_source.py` performs a static review using only Python's
 standard library. It checks first-party Python files for syntax errors and
